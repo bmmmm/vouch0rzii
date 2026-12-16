@@ -1,0 +1,18 @@
+{
+  "verify": [
+    [
+      "env",
+      "GOCACHE=/tmp/go-build",
+      "go",
+      "vet",
+      "./..."
+    ],
+    [
+      "env",
+      "GOCACHE=/tmp/go-build",
+      "go",
+      "test",
+      "./..."
+    ]
+  ]
+}
