@@ -175,3 +175,31 @@ func TestEventFormatPrintsNormalisedFile(t *testing.T) {
 		t.Fatalf("event:\n%s", ev)
 	}
 }
+
+func TestVersionFlag(t *testing.T) {
+	var out, errb bytes.Buffer
+	if code := run([]string{"-version"}, &out, &errb); code != 0 {
+		t.Fatalf("exit %d: %s", code, errb.String())
+	}
+	if got, want := out.String(), "vouch0rzii dev\n"; got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
+func TestCSVFormat(t *testing.T) {
+	e, err := plan.LoadEvent(example)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := plan.Compute(e, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := runOK(t, "-event", example, "-format", "csv")
+	if out != p.CSV() {
+		t.Errorf("csv output differs from Plan.CSV():\n%s", out)
+	}
+	if strings.TrimSpace(out) == "" || strings.Count(strings.TrimRight(out, "\n"), "\n") < 1 {
+		t.Errorf("csv output empty or single line: %q", out)
+	}
+}
