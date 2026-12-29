@@ -35,8 +35,9 @@ node scripts/web-browser-smoke.mjs    # headless Chrome renders every mode; skip
 node scripts/web-interact-smoke.mjs   # clicks and keys in the admin matrix via DevTools pipe; skips without Chrome
 ```
 
-All of it gates a commit; CI runs the same. Add one mutant per new operand
-and watch a test go red before trusting it.
+All of it gates a commit; CI runs the same. Trust a new test only once it was
+red: before the fix, or with its line broken by hand. One mutant per operand
+only for check scripts and for rules whose error costs data, access or money.
 
 ## Conventions
 
